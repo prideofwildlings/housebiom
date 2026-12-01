@@ -355,7 +355,7 @@ cv.addEventListener('pointerdown', e => { toggle(false); cv.setPointerCapture(e.
 cv.addEventListener('pointermove', e => { if (goal) goal = toNative(e); });
 const endDrag = () => { goal = null; };
 cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
-addEventListener('keydown', e => { const kk = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(kk)) { keys.add(kk); e.preventDefault(); } });
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; const kk = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(kk)) { keys.add(kk); e.preventDefault(); } });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
 setTimeout(() => document.getElementById('help').style.opacity = 0, 6000);

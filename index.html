@@ -153,7 +153,7 @@ cv.addEventListener('pointermove', e => {
 });
 const endDrag = () => { if (goal && !goal.portal) goal = null; };
 cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
-addEventListener('keydown', e => { const kk = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(kk)) { keys.add(kk); e.preventDefault(); } if ((kk === 'enter' || kk === ' ') && !entering && px !== null) { const P = PORTALS.reduce((a, b) => Math.hypot(wx(a.cx) - px, wy(a.ey) - py) < Math.hypot(wx(b.cx) - px, wy(b.ey) - py) ? a : b); goal = goTo(P); e.preventDefault(); } });
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; const kk = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(kk)) { keys.add(kk); e.preventDefault(); } if ((kk === 'enter' || kk === ' ') && !entering && px !== null) { const P = PORTALS.reduce((a, b) => Math.hypot(wx(a.cx) - px, wy(a.ey) - py) < Math.hypot(wx(b.cx) - px, wy(b.ey) - py) ? a : b); goal = goTo(P); e.preventDefault(); } });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
 setTimeout(() => document.getElementById('help').style.opacity = 0, 7000);
