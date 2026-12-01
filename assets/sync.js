@@ -1,7 +1,7 @@
 /* Jeem account saving.
    Your logs live in your account, so every device you sign in on shows the same journal.
    You can add and remove; everyone else who opens the site only looks.
-   - On GitHub Pages: Supabase, with an email sign-in link.
+   - On GitHub Pages: Supabase, signing in with GitHub.
    - Inside Claude: the Claude account's storage.
    - With neither: this browser's storage, as before. */
 (() => {
@@ -37,20 +37,11 @@ async function authUI() {
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const box = document.createElement('div'); box.className = 'hb-auth'; document.body.appendChild(box);
   const signedOut = () => {
-    box.innerHTML = '<button type="button">Sign in</button>';
-    box.firstChild.onclick = () => {
-      box.innerHTML = '<form><input type="email" required placeholder="your email" aria-label="Email" autocomplete="email"><button type="submit">Send link</button><button type="button" aria-label="Cancel">x</button></form>';
-      const f = box.querySelector('form'), inp = f.querySelector('input');
-      f.querySelector('[aria-label=Cancel]').onclick = signedOut;
-      inp.focus();
-      f.onsubmit = async e => {
-        e.preventDefault();
-        const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Sending...';
-        const {error} = await sb.auth.signInWithOtp({email: inp.value.trim(), options: {emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true}});
-        box.innerHTML = '<p></p>';
-        box.firstChild.textContent = error ? 'Could not send: ' + error.message : 'Check your email and tap the link. It brings you right back here, signed in.';
-        setTimeout(signedOut, error ? 6000 : 15000);
-      };
+    box.innerHTML = '<button type="button">Sign in with GitHub</button>';
+    box.firstChild.onclick = async () => {
+      box.firstChild.disabled = true; box.firstChild.textContent = 'Opening GitHub...';
+      const {error} = await sb.auth.signInWithOAuth({provider: 'github', options: {redirectTo: location.origin + location.pathname}});
+      if (error) { box.innerHTML = '<p></p>'; box.firstChild.textContent = 'Could not sign in: ' + error.message; setTimeout(signedOut, 6000); }
     };
   };
   const signedIn = () => {
