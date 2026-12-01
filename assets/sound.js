@@ -1,4 +1,4 @@
-/* Housebiom shared sound: synthesized chiptune ambience and effects */
+/* Jeem shared sound: synthesized chiptune ambience and effects */
 (function () {
 const sound = (() => {
   let ac = null, master = null, on = false, timer = 0, step = 0, ambience = null, amb = null;

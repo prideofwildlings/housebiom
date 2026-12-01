@@ -1,4 +1,4 @@
-/* Housebiom: the lake's soundscape — sparse piano in open space, wind, lapping water, birds,
+/* Jeem: the lake's soundscape — sparse piano in open space, wind, lapping water, birds,
    and the double scull, timed to every stroke. Everything is synthesized. */
 (function () {
   const S = window.HBSound;

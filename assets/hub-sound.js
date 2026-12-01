@@ -1,4 +1,4 @@
-/* Housebiom: the hub's soundscape — a deep, slowly shifting drone, rare glass chimes echoing in the chamber,
+/* Jeem: the hub's soundscape — a deep, slowly shifting drone, rare glass chimes echoing in the chamber,
    lamps crackling on the walls, a hum that rises near a portal, and your own wingbeats. All synthesized. */
 (function () {
   const S = window.HBSound;
